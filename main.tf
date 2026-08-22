@@ -1,10 +1,5 @@
-resource "aws_instance" "app" {
+module "ec2" {
+  source = "./modules/ec2"
 
-  ami           = var.ami_id
-  instance_type = var.instance_type
-
-  tags = {
-    Name        = "terraform-${terraform.workspace}"
-    Environment = terraform.workspace
-  }
+  instance_type = var.instance_type[terraform.workspace]
 }

@@ -1,9 +1,11 @@
 variable "instance_type" {
-  type = string
+  description = "EC2 instance type for each environment"
 
+  type = map(string)
 
-}
-variable "ami_id" {
-  type = string
-  
+  default = {
+    dev   = "t2.micro"
+    stage = "t2.small"
+    prod  = "t2.medium"
+  }
 }
